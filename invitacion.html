@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Stef 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.container {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#si { background: #ff4d6d; }
+#no { background: #888; }
+
+#gif img {
+    margin-top: 10px;
+    border-radius: 10px;
+}
+.emoji {
+    position: fixed;
+    font-size: 22px;
+    animation: caer 2s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes caer {
+    0% {
+        transform: translateY(-20px) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) scale(1.4);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hola Estefani 💖</h1>
+    <h2>¿Quieres ser mi San Valentín? 🌹</h2>
+
+    <button id="si" onclick="aceptar()">SÍ 💖</button>
+    <button id="no" onclick="rechazar()">NO 😭</button>
+
+    <div id="gif"></div>
+</div>
+
+<script>
+let size = 18;
+
+// Lista de gifs
+// Lista de gifs
+const gifs = [
+"https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif",
+"https://media.giphy.com/media/3OhXBaoR1tVPW/giphy.gif",
+"https://media.giphy.com/media/l378giAZgxPw3eO52/giphy.gif",
+"https://media.giphy.com/media/d2lcHJTG5Tscg/giphy.gif",
+"https://media.giphy.com/media/OPU6wzx8JrHna/giphy.gif",
+"https://media.giphy.com/media/ISOckXUybVfQ4/giphy.gif",
+"https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif",
+"https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcG4yN213dmxvdnU2Z3NueXUzZnVqdnpvcmx0dmh5anNxNjVibXlvOSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/P53TSsopKicrm/giphy.gif",
+"https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcG4yN213dmxvdnU2Z3NueXUzZnVqdnpvcmx0dmh5anNxNjVibXlvOSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/TpsuCxwsNH8gatbpR5/giphy.gif",
+"https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcG4yN213dmxvdnU2Z3NueXUzZnVqdnpvcmx0dmh5anNxNjVibXlvOSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/12Bpme5pTzGmg8/giphy.gif",
+"https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcG4yN213dmxvdnU2Z3NueXUzZnVqdnpvcmx0dmh5anNxNjVibXlvOSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/YyECUhkxzUTDI0I5bx/giphy.gif",
+"https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3c2cyMzBxYmdrbm55eWoxdWNhems4ajFqZm9pc3hvZGc5ZGJ2YmFvcyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/q1R1ZiUskINVOn6bz3/giphy.gif",
+"https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Mmx3dnJ2aTRsOXoxOGZ5cDRjbnNreDdjcDc3OTUyMDd6eHczNnoxZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/cRgnDSuRebwNooYguW/giphy.gif",
+"https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Z2pqamh6YzFpYXFjaWNhYXVzZTZrY2g0M2ZvOG93aGFyeGExZXBjZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/aRG50ZepFNMuk/giphy.gif",
+];
+
+// FRASES DRAMA 😭
+const frases = [
+"Stef ya pues di que sí 😭",
+"Me partes el corazón 💔",
+"No seas mala conmigo 😢",
+"Prometo no molestar mucho 🥺",
+"Una oportunidad plssss 😭",
+"Mi corazoncito no aguanta 💔",
+"Estoy sufriendooo 😭",
+"Solo di que sí y ya 😔",
+"Me rompes en mil pedazos 💔",
+"Di que sí y te compro chocolates 🍫🥺"
+];
+
+function rechazar() {
+    size += 6;
+    document.getElementById("si").style.fontSize = size + "px";
+
+    const gif = gifs[Math.floor(Math.random() * gifs.length)];
+    const frase = frases[Math.floor(Math.random() * frases.length)];
+
+    document.getElementById("gif").innerHTML = `
+        <p style="font-weight:bold">${frase}</p>
+        <img src="${gif}" width="180">
+    `;
+    lanzarEmojis(emojisTristes);
+}
+
+// Si dice sí
+function aceptar() {
+    document.body.innerHTML = `
+        <div style="text-align:center">
+            <h1 style="font-size:45px">AAAAA MI NIÑA  DIJO QUE SÍ 💖😭✨</h1>
+            <h2>Sabía que dirías que sí, me encantaaaaaaaaaaaaaaas💕</h2>
+            <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="250">
+        </div>
+    `;
+    setInterval(() => lanzarEmojis(emojisFelices), 400);
+}
+// EMOJIS TRISTES 😭
+const emojisTristes = ["😭","💔","🥀","😢","😞","💔","😭","🥺"];
+
+// EMOJIS FELICES 💖
+const emojisFelices = ["💖","✨","🌹","🥰","💕","😍","💘","🎉"];
+
+function lanzarEmojis(lista) {
+    for (let i = 0; i < 15; i++) {
+        const emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.innerHTML = lista[Math.floor(Math.random() * lista.length)];
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.top = Math.random() * 20 + "vh";
+        document.body.appendChild(emoji);
+        setTimeout(() => emoji.remove(), 2000);
+    }
+}
+</script>
+
+</body>
+</html>
